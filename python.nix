@@ -31,7 +31,7 @@
       desktopName = "JupyterLab App";
       exec = "${jupyterLauncher}/bin/launch-jupyter-app";
       # Extracting the official SVG logo directly from the jupyterlab package
-      icon = "${pkgs.python3Packages.jupyterlab}/lib/python3.11/site-packages/jupyterlab/staging/templates/favicon.ico";
+      icon = "jupyterlab";
       categories = [ "Development" ];
     })
   ];
