@@ -19,6 +19,9 @@
     python3Packages.mysql-connector        # SQL Driver
     python3Packages.pandas                 # Dataset operations library
     python3Packages.ipympl                 # Interactive plots inside VS Code
+    python3Packages.notebook               # Classic Jupyter Notebook server
+    python3Packages.ipykernel              # Kernel integration for VS Code
+    gcc                                    # Provides libstdc++.so.6 runtime
 
     # Jupyter Custom Launcher App
     (let
