@@ -23,6 +23,27 @@
     python3Packages.ipykernel              # Kernel integration for VS Code
     gcc                                    # Provides libstdc++.so.6 runtime
 
+    # ==================== ADDITIONS START HERE ====================
+    positron-bin                           # Modern VS Code alternative IDE explicitly for Data Science
+    python3Packages.marimo                 # Modern open-source reactive notebook framework
+
+    # Marimo Custom Launcher App
+    (let
+      marimoLauncher = pkgs.writeShellScriptBin "launch-marimo-app" ''
+        nohup ${pkgs.python3Packages.marimo}/bin/marimo server start --headless > /dev/null 2>&1 &
+        sleep 1
+        brave --app=http://localhost:2718
+      '';
+    in
+    pkgs.makeDesktopItem {
+      name = "marimo-notebook-app";
+      desktopName = "Marimo Notebook App";
+      exec = "${marimoLauncher}/bin/launch-marimo-app";
+      icon = "python";
+      categories = [ "Development" ];
+    })
+    # ===================== ADDITIONS END HERE =====================
+
     # Jupyter Custom Launcher App
     (let
       jupyterLauncher = pkgs.writeShellScriptBin "launch-jupyter-app" ''
